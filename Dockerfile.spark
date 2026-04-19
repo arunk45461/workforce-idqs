@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+# Java is required for PySpark
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openjdk-21-jre-headless curl \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/workforce_nlp_processor.py /app/workforce_nlp_processor.py
+COPY src/hr_query_engine.py /app/hr_query_engine.py
+
+RUN mkdir -p /app/data
+
+ENV SERVICE_PORT=8002
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8002
+
+# Run both services via a simple entrypoint script
+COPY entrypoint_spark.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+CMD ["/app/entrypoint.sh"]

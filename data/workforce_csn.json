@@ -1,0 +1,74 @@
+{
+  "definitions": {
+    "Workforce": {
+      "kind": "entity",
+      "elements": {
+        "personIdExternal": {
+          "type": "cds.String",
+          "length": 50,
+          "key": true,
+          "description": "Unique external person identifier"
+        },
+        "firstName": {
+          "type": "cds.String", 
+          "length": 100,
+          "description": "Employee first name"
+        },
+        "lastName": {
+          "type": "cds.String",
+          "length": 100, 
+          "description": "Employee last name"
+        },
+        "startDate": {
+          "type": "cds.Date",
+          "description": "Employment start date"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 1,
+          "description": "Employment status: A=Active, I=Inactive, T=Terminated"
+        },
+        "division": {
+          "type": "cds.String",
+          "length": 100,
+          "description": "Division name"
+        },
+        "department": {
+          "type": "cds.String", 
+          "length": 100,
+          "description": "Department name"
+        },
+        "location": {
+          "type": "cds.String",
+          "length": 100,
+          "description": "Primary work location"
+        },
+        "jobTitle": {
+          "type": "cds.String",
+          "length": 200,
+          "description": "Current job title"
+        },
+        "manager": {
+          "type": "cds.String",
+          "length": 50,
+          "description": "Manager person ID (FK to personIdExternal)"
+        },
+        "employeeType": {
+          "type": "cds.String",
+          "length": 50,
+          "description": "Employee type: Regular, Contractor, Intern"
+        },
+        "flsaStatus": {
+          "type": "cds.String",
+          "length": 20,
+          "description": "FLSA status: Exempt, Non-Exempt"
+        },
+        "payGrade": {
+          "type": "cds.String",
+          "length": 10,
+          "description": "Pay grade level"
+        }
+      }
+    }
+  }
+}

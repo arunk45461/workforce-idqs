@@ -1,0 +1,71 @@
+{
+  "definitions": {
+    "Assignment": {
+      "kind": "entity",
+      "elements": {
+        "assignmentIdExternal": {
+          "type": "cds.String",
+          "length": 50,
+          "key": true,
+          "description": "Unique external assignment identifier"
+        },
+        "personIdExternal": {
+          "type": "cds.String",
+          "length": 50,
+          "description": "Person identifier (FK to Workforce.personIdExternal)"
+        },
+        "assignmentStatus": {
+          "type": "cds.String", 
+          "length": 1,
+          "description": "Assignment status: A=Active, I=Inactive"
+        },
+        "isPrimary": {
+          "type": "cds.Boolean",
+          "description": "Primary assignment flag - each employee has exactly one"
+        },
+        "jobCode": {
+          "type": "cds.String",
+          "length": 50,
+          "description": "Job code identifier"
+        },
+        "assignmentType": {
+          "type": "cds.String",
+          "length": 20,
+          "description": "Assignment type: FULL-TIME, PART-TIME, CONTRACT"
+        },
+        "standardHours": {
+          "type": "cds.Integer",
+          "description": "Standard work hours per week"
+        },
+        "division": {
+          "type": "cds.String",
+          "length": 100,
+          "description": "Assignment division (may differ from employee division)"
+        },
+        "department": {
+          "type": "cds.String",
+          "length": 100,
+          "description": "Assignment department"
+        },
+        "location": {
+          "type": "cds.String", 
+          "length": 100,
+          "description": "Assignment work location"
+        },
+        "startDate": {
+          "type": "cds.Date",
+          "description": "Assignment start date"
+        },
+        "endDate": {
+          "type": "cds.Date",
+          "description": "Assignment end date (null for ongoing)"
+        },
+        "payGrade": {
+          "type": "cds.String",
+          "length": 10,
+          "description": "Pay grade for this assignment"
+        }
+      }
+    }
+  }
+}
